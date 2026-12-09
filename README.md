@@ -2,6 +2,14 @@
 
 Trabalho com dados geográficos, rastros de GPS e redes de transporte. Os projetos abaixo mostram como comparo trajetos, valido bases espaciais e apresento os resultados em mapas e painéis. Cada projeto inclui instruções de execução.
 
+## Por onde começar
+
+Para testar a seleção de viagens com dados fictícios, execute o comando abaixo a partir da pasta do repositório. O exemplo usa apenas a biblioteca padrão do Python e exibe a pontuação de cada viagem.
+
+```sh
+python3 projetos/selecao-de-viagens/exemplo.py
+```
+
 ## Mobilidade e redes de transporte
 
 | Projeto | O que faz |
