@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 230" fill="none">
+  <defs>
+    <path id="kml" d="M104 12 Q110 12 116 16 L179 52 Q191 59 191 72 L191 152 Q191 165 179 172 L116 208 Q104 215 92 208 L29 172 Q17 165 17 152 L17 72 Q17 59 29 52 L92 16 Q98 12 104 12Z"/>
+    <path id="model" d="M196 12 Q202 12 208 16 L271 52 Q283 59 283 72 L283 152 Q283 165 271 172 L208 208 Q196 215 184 208 L121 172 Q109 165 109 152 L109 72 Q109 59 121 52 L184 16 Q190 12 196 12Z"/>
+    <clipPath id="intersection"><use href="#kml"/></clipPath>
+    <filter id="depth" x="-20%" y="-20%" width="140%" height="145%" color-interpolation-filters="sRGB">
+      <feDropShadow dx="0" dy="4" stdDeviation="4" flood-color="#000710" flood-opacity=".4"/>
+    </filter>
+  </defs>
+  <g filter="url(#depth)">
+    <use href="#kml" fill="#2bcac0" fill-opacity=".88"/>
+    <use href="#model" fill="#dda71f" fill-opacity=".90"/>
+  </g>
+  <use href="#model" clip-path="url(#intersection)" fill="#174f5c"/>
+</svg>

@@ -1,0 +1,30 @@
+/* A seleção acompanha o filtro, mesmo depois que o ponteiro sai do indicador. */
+.map-scene.restored-layout button.card-filter-control[aria-pressed="true"] {
+  outline:2px solid #8dd3ff;
+  outline-offset:-2px;
+  background-color:rgba(44,139,202,.28);
+  box-shadow:inset 0 0 0 1px rgba(211,242,255,.40),inset 0 -3px 0 #8dd3ff;
+}
+.map-scene.restored-layout button.card-filter-control[aria-pressed="true"]:hover {
+  background-color:rgba(44,139,202,.34);
+}
+.map-scene.restored-layout button.card-filter-control:focus-visible {
+  outline:2px solid #e2f5ff; outline-offset:2px;
+}
+/* Setores e barras mantêm suas cores e proporções originais. */
+.direction-segment--only_kml { --filter-segment-color:#2bcac0; }
+.direction-segment--both { --filter-segment-color:#40c548; }
+.direction-segment--only_model { --filter-segment-color:#dda71f; }
+.direction-segment--missing { --filter-segment-color:#683b46; }
+.map-scene.restored-layout button.direction-segment.card-filter-control[aria-pressed="true"] {
+  background-color:var(--filter-segment-color);
+  outline:2px solid #e2f5ff; outline-offset:-2px;
+  box-shadow:inset 0 -3px 0 #e2f5ff;
+}
+.map-scene.restored-layout button.kml-chart-sector.card-filter-control[aria-pressed="true"] {
+  outline:0; background-color:transparent; box-shadow:none;
+  filter:brightness(1.35) drop-shadow(0 0 3px #8dd3ff);
+}
+.map-scene.restored-layout button.venn-region.card-filter-control[aria-pressed="true"] {
+  background-color:rgba(5,25,39,.55); color:#edfaff;
+}

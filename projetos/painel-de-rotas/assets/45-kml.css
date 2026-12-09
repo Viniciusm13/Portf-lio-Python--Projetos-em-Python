@@ -1,0 +1,27 @@
+/* KML uses the shared scene; these rules only style its extra data summaries. */
+.kml-unassigned{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;margin-top:14px;padding:12px 0 0;border:0;border-top:1px solid #76b6df26;background:none;color:#c6dbe9;text-align:left;font-size:13px}
+.kml-unassigned strong{font-size:18px;font-weight:500;color:#e6c291}
+.kml-sense-group{padding:12px 0;border-bottom:1px solid #76b6df1c}
+.kml-sense-group:last-of-type{border:0;padding-bottom:0}
+.kml-sense-total{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;background:none;border:0;color:#c6dbe9;padding:0;text-align:left;font-size:13px}
+.kml-sense-total strong{font-size:22px;font-weight:500;color:#eaf7ff}
+.kml-sense-group .text-button{padding:9px 0 0;font-size:12px;color:#b4cbdc}
+.kml-sense-group .sense-bar-track{height:4px;margin-top:9px}
+.kml-map-choice{padding-bottom:19px;margin-bottom:17px;border-bottom:1px solid #76b6df26}
+.kml-map-choice>label{font-size:13px;color:#bfd7e8;display:block;margin-bottom:12px}
+.kml-map-mode{display:flex;flex-direction:column;gap:12px;font-size:13px;color:#d3e6f2}
+.kml-map-mode input{accent-color:#47c8e5}
+.kml-page .table-heading{flex-wrap:wrap}
+.kml-page .export-actions{flex-wrap:wrap}
+.kml-page .button:disabled{opacity:.45;cursor:default}
+.kml-page .inspection dl>div{margin:17px 0;gap:6px}
+.kml-page .inspection dt{font-size:12px;color:#a9c4d6}
+.kml-page .inspection dd{font-size:14px;color:#e0eef7}
+.kml-page .inspection dl{display:block}
+.kml-page .source-total span{font-size:15px}
+.kml-page .line-stats .metric-card{min-height:108px}
+.kml-page .line-sources .source-totals{font-size:12px}
+.kml-page .scene-settings-panel{max-height:min(560px,calc(100dvh - 240px));overflow-y:auto}
+@media(max-height:790px) and (min-width:981px){.kml-page .line-stats .metric-card{min-height:92px}}
+@media(max-width:980px){.kml-page .table-scroll{max-height:calc(100dvh - 440px)}.kml-page .table-large .table-scroll{max-height:calc(100dvh - 430px)}}
+.kml-page .dash-spreadsheet-inner td[data-dash-column="feicao"],.kml-page .dash-spreadsheet-inner td[data-dash-column="linha_id"]{min-width:110px!important;white-space:nowrap!important}

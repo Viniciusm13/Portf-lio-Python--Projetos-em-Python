@@ -1,0 +1,266 @@
+{
+  "type": "FeatureCollection",
+  "name": "areas",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "area_id": "F-01",
+        "nome": "Área 1",
+        "reg": "Região ilustrativa",
+        "uf": "XX",
+        "municipio": "Vila Exemplo",
+        "unidades": 10,
+        "mix_classe": "AB1",
+        "mix_ttl": 25,
+        "mix_ab1": 13,
+        "mix_b2": 3,
+        "mix_c1": 3,
+        "mix_c2": 3,
+        "mix_de": 3,
+        "etapa_1": 0,
+        "etapa_2": 0,
+        "etapa_3": 0,
+        "etapa_4": 0,
+        "etapa_5": 0,
+        "etapa_6": 0,
+        "etapa_7": 0
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              0.0,
+              0
+            ],
+            [
+              0.009,
+              0
+            ],
+            [
+              0.009,
+              0.009
+            ],
+            [
+              0.0,
+              0.009
+            ],
+            [
+              0.0,
+              0
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "area_id": "F-02",
+        "nome": "Área 2",
+        "reg": "Região ilustrativa",
+        "uf": "XX",
+        "municipio": "Vila Exemplo",
+        "unidades": 11,
+        "mix_classe": "B2",
+        "mix_ttl": 25,
+        "mix_ab1": 3,
+        "mix_b2": 13,
+        "mix_c1": 3,
+        "mix_c2": 3,
+        "mix_de": 3,
+        "etapa_1": 1,
+        "etapa_2": 0,
+        "etapa_3": 0,
+        "etapa_4": 0,
+        "etapa_5": 0,
+        "etapa_6": 0,
+        "etapa_7": 0
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              0.01,
+              0
+            ],
+            [
+              0.019,
+              0
+            ],
+            [
+              0.019,
+              0.009
+            ],
+            [
+              0.01,
+              0.009
+            ],
+            [
+              0.01,
+              0
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "area_id": "F-03",
+        "nome": "Área 3",
+        "reg": "Região ilustrativa",
+        "uf": "XX",
+        "municipio": "Vila Exemplo",
+        "unidades": 12,
+        "mix_classe": "C1",
+        "mix_ttl": 25,
+        "mix_ab1": 3,
+        "mix_b2": 3,
+        "mix_c1": 13,
+        "mix_c2": 3,
+        "mix_de": 3,
+        "etapa_1": 1,
+        "etapa_2": 1,
+        "etapa_3": 0,
+        "etapa_4": 0,
+        "etapa_5": 0,
+        "etapa_6": 0,
+        "etapa_7": 0
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              0.02,
+              0
+            ],
+            [
+              0.028999999999999998,
+              0
+            ],
+            [
+              0.028999999999999998,
+              0.009
+            ],
+            [
+              0.02,
+              0.009
+            ],
+            [
+              0.02,
+              0
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "area_id": "F-04",
+        "nome": "Área 4",
+        "reg": "Região ilustrativa",
+        "uf": "XX",
+        "municipio": "Vila Exemplo",
+        "unidades": 13,
+        "mix_classe": "C2",
+        "mix_ttl": 25,
+        "mix_ab1": 3,
+        "mix_b2": 3,
+        "mix_c1": 3,
+        "mix_c2": 13,
+        "mix_de": 3,
+        "etapa_1": 1,
+        "etapa_2": 1,
+        "etapa_3": 1,
+        "etapa_4": 0,
+        "etapa_5": 0,
+        "etapa_6": 0,
+        "etapa_7": 0
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              0.03,
+              0
+            ],
+            [
+              0.039,
+              0
+            ],
+            [
+              0.039,
+              0.009
+            ],
+            [
+              0.03,
+              0.009
+            ],
+            [
+              0.03,
+              0
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "area_id": "F-05",
+        "nome": "Área 5",
+        "reg": "Região ilustrativa",
+        "uf": "XX",
+        "municipio": "Vila Exemplo",
+        "unidades": 14,
+        "mix_classe": "DE",
+        "mix_ttl": 25,
+        "mix_ab1": 3,
+        "mix_b2": 3,
+        "mix_c1": 3,
+        "mix_c2": 3,
+        "mix_de": 13,
+        "etapa_1": 1,
+        "etapa_2": 1,
+        "etapa_3": 1,
+        "etapa_4": 1,
+        "etapa_5": 0,
+        "etapa_6": 0,
+        "etapa_7": 0
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              0.04,
+              0
+            ],
+            [
+              0.049,
+              0
+            ],
+            [
+              0.049,
+              0.009
+            ],
+            [
+              0.04,
+              0.009
+            ],
+            [
+              0.04,
+              0
+            ]
+          ]
+        ]
+      }
+    }
+  ]
+}

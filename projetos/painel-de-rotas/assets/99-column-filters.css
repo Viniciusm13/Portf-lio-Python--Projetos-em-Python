@@ -1,0 +1,19 @@
+.map-scene.restored-layout #filter-panel { overscroll-behavior:contain; }
+.map-scene.sidenav-layout #filter-panel .filter-summary { display:none!important; }
+.map-scene #filter-panel .scene-search::after {
+  content:'';display:block;width:100%;height:1px;margin:20px 0;
+  background:rgba(129,191,224,.18);
+}
+.map-scene .line-filter-grid .column-filter-field { display:flex;flex-direction:column;gap:8px;margin:0; }
+.map-scene #filter-panel .filter-field > label,
+.map-scene #filter-panel .scene-search > label { padding-bottom:6px; }
+.column-filter-field > label { margin:0!important;font-size:15px;line-height:1.4;overflow-wrap:anywhere; }
+.column-filter-field .column-choice { width:100%;min-width:0;font-size:14px; }
+.column-filter-field .Select-menu-outer { width:100%!important;max-width:100%!important; }
+.column-filter-field .Select-value-label,.column-filter-field .VirtualizedSelectOption { overflow-wrap:anywhere; }
+.column-filter-field .column-field-help { margin:0; }
+#filter-panel > #column-clear { width:100%;margin-top:24px; }
+.map-scene .line-filter-grid > .filter-field:not(:last-child)::after {
+  content:'';display:block;width:100%;height:1px;margin:20px auto 0;
+  background:rgba(129,191,224,.18);
+}

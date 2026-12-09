@@ -1,0 +1,117 @@
+/* A single scrollable table. DataTable only renders the rows in its viewport;
+   filtering, sorting and exports keep the complete matching record set. */
+/* Center the dialog in the usable map area, after the navigation rail. A
+   bounded normal width leaves breathing room on wide desktop displays. */
+.map-scene.sidenav-layout #table-drawer {
+  left:calc(50% + var(--rail-width)/2);
+  right:auto;
+  top:50%;
+  bottom:auto;
+  transform:translate(-50%,-50%);
+  width:min(1600px,calc(100% - var(--rail-width) - 48px));
+  max-width:none;
+  height:min(72dvh,780px);
+  max-height:calc(100dvh - 32px);
+}
+.map-scene.sidenav-layout #table-drawer.table-large {
+  width:calc(100% - var(--rail-width) - 32px);
+  height:calc(100dvh - 32px);
+}
+@media(max-width:980px) {
+  .map-scene.sidenav-layout #table-drawer {
+    left:50%;
+    width:calc(100% - 24px);
+    height:80dvh;
+  }
+  .map-scene.sidenav-layout #table-drawer.table-large {
+    width:calc(100% - 24px);
+    height:calc(100dvh - 24px);
+    max-height:calc(100dvh - 24px);
+  }
+}
+/* Virtualization measures its first row only once. display:none at mount makes
+   that measurement zero and leaves the visible table empty. Keep the closed
+   drawer in layout, but hidden and non-interactive, so it starts with real
+   column widths and a real viewport. The hidden attribute still drives the
+   dialog callbacks, focus trap and backdrop. */
+.map-scene.sidenav-layout #table-drawer[hidden] {
+  display:flex!important;
+  visibility:hidden;
+  pointer-events:none;
+}
+.sidenav-layout #table-drawer #line-table .dash-spreadsheet-container,
+.sidenav-layout #table-drawer #line-table .dash-spreadsheet-inner {
+  width:100%!important;
+  max-width:none!important;
+  height:100%!important;
+  max-height:none!important;
+  min-height:0;
+}
+.sidenav-layout #table-drawer #line-table .dash-spreadsheet-container {
+  overflow:hidden!important;
+}
+.sidenav-layout #table-drawer #line-table .dash-virtualized td {
+  height:40px!important;
+  min-height:40px!important;
+  max-height:40px!important;
+  box-sizing:border-box!important;
+  white-space:nowrap!important;
+}
+.sidenav-layout #table-drawer #line-table .dash-virtualized th {
+  position:relative;
+  top:auto;
+}
+.sidenav-layout #table-drawer #line-table .dash-virtualized th.dash-filter {
+  top:auto;
+}
+/* Native fixed-column fragments own the positioning of Linha ID. Avoid
+   stacking a second sticky offset on top of those fragments. */
+.sidenav-layout #table-drawer #line-table .dash-virtualized [data-dash-column='linha_id'] {
+  position:relative;
+  left:auto;
+}
+.sidenav-layout #table-drawer #line-table .dt-table-container__row-1 {
+  scrollbar-width:thin;
+  scrollbar-color:#5286a6 #091b29;
+  overscroll-behavior:contain;
+}
+/* DataTable uses four fragments for frozen rows/columns. Its default header
+   movement waits for a React scroll handler, which can trail native body
+   scrolling. Keep the complete heading + filter fragment on one compositor
+   transform, driven by the body's native horizontal scroll timeline. */
+.sidenav-layout #table-drawer #line-table .dash-spreadsheet-inner {
+  --table-header-start:0px;
+  --table-header-end:0px;
+  --table-header-current:0px;
+}
+.sidenav-layout #table-drawer #line-table .dash-spreadsheet-inner[data-table-aligned='true'] .cell-0-1 {
+  margin-left:0!important;
+  transform:translate3d(var(--table-header-current),0,0);
+  will-change:transform;
+  transition:none!important;
+}
+@supports (animation-timeline: --rota-table-x) and (timeline-scope: --rota-table-x) and (animation-duration:auto) {
+  .sidenav-layout #table-drawer #line-table .dash-spreadsheet-inner[data-table-aligned='true'] { timeline-scope:--rota-table-x; }
+  .sidenav-layout #table-drawer #line-table .dt-table-container__row-1 {
+    scroll-timeline-name:--rota-table-x;
+    scroll-timeline-axis:inline;
+  }
+  .sidenav-layout #table-drawer #line-table .dash-spreadsheet-inner[data-table-aligned='true'] .cell-0-1 {
+    animation:rota-table-header-x auto linear both;
+    animation-timeline:--rota-table-x;
+  }
+}
+@keyframes rota-table-header-x {
+  from { transform:translate3d(var(--table-header-start),0,0); }
+  to { transform:translate3d(var(--table-header-end),0,0); }
+}
+/* Keep the export dropdown above DataTable's frozen fragments. The scrolling
+   table gets its own lower stacking context, so its internal z-index values
+   cannot cover the dialog's actions. */
+.map-scene.sidenav-layout #table-drawer .table-heading { position:relative;z-index:30;overflow:visible; }
+.map-scene.sidenav-layout #table-drawer .table-scroll { position:relative;z-index:1; }
+.map-scene.sidenav-layout #table-drawer .table-filter-toolbar { position:relative;z-index:2; }
+.map-scene.sidenav-layout #table-drawer .export-actions { position:relative;overflow:visible; }
+.map-scene.sidenav-layout #table-drawer .export-dropdown[open] { position:relative;z-index:40; }
+.map-scene.sidenav-layout #table-drawer .export-menu { z-index:80; }
+.sidenav-layout #line-table .dash-select-cell input[type='checkbox'] { accent-color:#83c6ee;cursor:pointer; }

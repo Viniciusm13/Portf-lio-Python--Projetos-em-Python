@@ -1,0 +1,23 @@
+.route-picker {
+  position:absolute;z-index:100;box-sizing:border-box;width:340px;max-width:calc(100% - 24px);
+  color:#d9edf7;background:linear-gradient(125deg,rgba(21,127,219,.02),transparent 60%),rgba(5,17,29,.10);
+  border:1px solid rgba(100,190,248,.90);border-radius:4px;box-shadow:inset 0 1px 0 rgba(120,209,255,.06);
+  backdrop-filter:blur(2px);-webkit-backdrop-filter:blur(2px);font:14px Barlow,'Helvetica Neue',Arial,sans-serif;
+}
+.route-picker-heading {display:flex;align-items:flex-start;justify-content:space-between;padding:15px 15px 12px;border-bottom:1px solid rgba(101,190,229,.34);gap:12px;}
+.route-picker-title {display:flex;flex-direction:column;gap:4px;}
+.route-picker-title strong {font-size:18px;font-weight:600;}
+.route-picker-title span,.route-picker-footer {color:#a9c8db;font-size:13px;}
+.route-picker-close {padding:0 4px;border:0;background:none;color:#9cdaff;cursor:pointer;font:25px/1 Barlow,Arial,sans-serif;}
+.route-picker-list {list-style:none;margin:0;padding:5px;max-height:min(390px,48vh);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#4481a0 transparent;}
+.route-picker-list li+li {border-top:1px solid rgba(97,176,211,.2);}
+.route-picker-option {display:flex;flex-direction:column;gap:4px;width:100%;box-sizing:border-box;text-align:left;padding:12px 10px;border:1px solid transparent;border-radius:3px;background:transparent;color:inherit;font:inherit;cursor:pointer;}
+.route-picker-option:hover,.route-picker-option:focus-visible {outline:0;border-color:#70ccf5;background:rgba(36,128,173,.24);}
+.route-picker-main {display:flex;align-items:center;gap:9px;width:100%;}
+.route-picker-main strong {font:500 14px 'IBM Plex Mono',ui-monospace,monospace;color:#a0ddff;}
+.route-picker-swatch {width:17px;height:4px;border-radius:3px;flex-shrink:0;}
+.route-picker-source {margin-left:auto;color:#c3dce8;font-size:13px;}
+.route-picker-sense {font-size:14px;color:#d8edf6;}
+.route-picker-name {font-size:13px;color:#b6d0dd;}
+.route-picker-feature {font-size:11px;color:#8db3c7;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;}
+.route-picker-footer {display:block;padding:10px 15px;border-top:1px solid rgba(101,190,229,.26);}

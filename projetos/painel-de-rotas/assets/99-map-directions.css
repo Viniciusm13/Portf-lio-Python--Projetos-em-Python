@@ -1,0 +1,18 @@
+/* Independent map visibility; analytical card filters remain separate. */
+.map-direction-settings { padding-bottom:18px; margin-bottom:20px; border-bottom:1px solid rgba(141,211,255,.3); }
+.map-direction-settings > label { display:block; margin-bottom:12px; }
+.map-direction-toggles { display:flex; flex-direction:column; gap:8px; }
+.map-direction-toggles label {
+  display:flex; align-items:center; gap:10px; padding:9px 12px;
+  border:1px solid rgba(141,211,255,.55); border-radius:3px;
+  background:rgba(35,93,119,.18); cursor:pointer; white-space:nowrap;
+  font-size:inherit; line-height:1.2;
+}
+.map-direction-toggles input { width:16px; height:16px; margin:0; accent-color:#8dd3ff; cursor:pointer; }
+.map-direction-toggles label > span { display:flex; align-items:center; gap:10px; }
+.map-direction-toggles i { width:24px; height:4px; border-radius:2px; display:inline-block; }
+.map-direction-toggles label:not(:has(input:checked)) { opacity:.5; background:transparent; border-color:rgba(141,211,255,.22); }
+.map-direction-toggles label:focus-within { outline:2px solid #e4f5ff; outline-offset:2px; }
+.map-direction-toggles label:hover { border-color:#8dd3ff; }
+.dock-map-legend .legend-muted { opacity:.4; }
+.kml-lines-layout .scene-settings-panel { max-height:calc(100dvh - 130px); overflow-y:auto; }

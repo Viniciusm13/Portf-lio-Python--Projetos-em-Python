@@ -1,0 +1,172 @@
+/* KML — sentidos em paralelo, cadastros em pares e distribuição em fluxo. */
+.kml-lines-layout .scene-left,.kml-lines-layout #line-overview {
+  display:flex; flex-direction:column; gap:var(--indicator-card-gap,10px);
+}
+.kml-lines-layout .kml-summary-card { flex-shrink:0; margin:0; padding:16px; }
+.kml-lines-layout .kml-summary-card button {
+  font-family:inherit; cursor:pointer; color:inherit; appearance:none;
+}
+.kml-lines-layout .kml-total {
+  display:flex; justify-content:center; align-items:baseline; gap:8px;
+  width:100%; padding:0 0 12px; border:0; background:none;
+}
+.kml-lines-layout .kml-total strong { font-size:48px; font-weight:600; line-height:1.1; color:#eaf6ff; }
+.kml-total > span { font-size:13px; color:#b9d4e6; }
+.kml-lines-layout .kml-section-label { margin:0 0 11px; font-size:13px; color:#a9c8dc; }
+.kml-direction-grid { display:grid; grid-template-columns:1fr 1fr; }
+.kml-lines-layout .kml-direction {
+  display:flex; flex-direction:column; align-items:flex-start; gap:4px;
+  min-width:0; padding:0 12px 0 0; border:0; background:none; text-align:left;
+}
+.kml-lines-layout .kml-direction:nth-child(even) { padding-left:16px; padding-right:0; border-left:1px solid var(--indicator-divider); }
+.kml-lines-layout .kml-direction:nth-child(n+3) { margin-top:14px; padding-top:14px; border-top:1px solid var(--indicator-divider); }
+.kml-direction-name { display:flex; gap:8px; align-items:center; min-height:38px; font-size:14px; line-height:1.35; color:#d8ecf8; }
+.kml-direction-name i { font-size:23px; font-style:normal; line-height:1; color:#2bcac0; }
+.kml-volta .kml-direction-name i { color:#8dd3ff; }
+.kml-ida-volta .kml-direction-name i { color:#68d790; }
+.kml-unknown-sense .kml-direction-name i { color:#efb276; }
+.kml-direction-name i { flex:0 0 18px; text-align:center; }
+.kml-direction strong { font-size:38px; font-weight:600; color:#eaf6ff; line-height:1.15; }
+.kml-direction small { font-size:12px; line-height:1.4; color:#a9c8dc; }
+.kml-lines-layout .kml-feature-direction-grid .kml-unknown-sense {
+  grid-column:1 / -1; display:grid; grid-template-columns:minmax(0,1fr) auto;
+  align-items:center; column-gap:12px; padding-right:0;
+}
+.kml-feature-direction-grid .kml-unknown-sense .kml-direction-name { grid-row:1 / 3; }
+.kml-feature-direction-grid .kml-unknown-sense strong,
+.kml-feature-direction-grid .kml-unknown-sense small { grid-column:2; text-align:right; }
+.kml-lines-layout .kml-count-row {
+  display:flex; justify-content:space-between; align-items:center; gap:12px;
+  width:100%; min-height:40px; padding:11px 0 0; border:0; border-top:1px solid var(--indicator-divider);
+  background:none; font-size:14px; line-height:1.35; text-align:left;
+}
+.kml-count-row > span { color:#c1d7e6; }
+.kml-count-row strong { color:#eaf6ff; font-size:25px; font-weight:600; }
+.kml-count-row.kml-attention strong { color:#efb276; }
+/* Ativas: setores proporcionais com leitura central; banco: duas barras na mesma escala. */
+.kml-active-chart { display:grid; grid-template-columns:132px minmax(0,1fr); align-items:center; gap:12px; }
+.kml-active-ring { position:relative; width:132px; height:132px; }
+.kml-lines-layout .kml-summary-card .kml-chart-sector {
+  position:absolute; inset:0; width:100%; height:100%; padding:0; border:0; border-radius:0;
+  background-color:transparent; background-size:100% 100%; background-repeat:no-repeat;
+}
+.kml-active-center { position:absolute; inset:25px; display:flex; flex-direction:column; justify-content:center; align-items:center; gap:4px; text-align:center; pointer-events:none; }
+.kml-active-center strong { font-size:24px; line-height:1.1; font-weight:600; color:#eaf6ff; }
+.kml-active-center > span { font-size:11px; line-height:1.25; max-width:68px; color:#b9d4e6; }
+.kml-lines-layout .kml-chart-legend { display:flex; width:100%; align-items:center; justify-content:space-between; gap:12px; border:0; border-top:1px solid var(--indicator-divider); padding:12px 0; background:none; text-align:left; }
+.kml-chart-label { color:#c1d7e6; font-size:14px; line-height:1.3; }
+.kml-chart-label::before { content:''; display:inline-block; width:7px; height:7px; margin-right:7px; border-radius:2px; background:#2bcac0; vertical-align:1px; }
+.is-absent .kml-chart-label::before { background:#dda71f; }
+.kml-chart-values { display:flex; gap:8px; align-items:baseline; flex-shrink:0; }
+.kml-chart-values strong { font-size:25px; font-weight:600; line-height:1; color:#69d9d0; }
+.is-absent .kml-chart-values strong { color:#efc264; }
+.kml-chart-values small { font-size:12px; color:#a9c8dc; }
+.kml-lines-layout .kml-active-legend .kml-chart-legend { flex-direction:column; align-items:flex-start; gap:7px; padding:10px 0; }
+.kml-lines-layout .kml-active-legend .kml-chart-legend:first-child { border:0; padding-top:0; }
+.kml-lines-layout .kml-active-legend .kml-chart-legend:last-child { padding-bottom:0; }
+.kml-active-legend .kml-chart-label { font-size:13px; }
+.kml-active-legend .kml-chart-values { gap:6px; }
+.kml-active-legend .kml-chart-values strong { font-size:27px; }
+.kml-bank-row + .kml-bank-row { margin-top:22px; }
+.kml-lines-layout .kml-bank-row .kml-chart-legend { padding:0 0 10px; border:0; }
+.kml-lines-layout .kml-summary-card .kml-bank-track {
+  display:block; width:100%; height:22px; padding:0; border:0; border-radius:3px;
+  background:rgba(136,188,223,.12); overflow:hidden;
+  box-shadow:inset 0 0 0 1px rgba(136,188,223,.10);
+}
+.kml-bank-fill { display:block; width:0; height:100%; border-radius:3px; background:linear-gradient(90deg,rgba(43,202,192,.45),#2bcac0); box-shadow:inset 0 1px rgba(213,255,251,.20); }
+.is-absent .kml-bank-fill { background:linear-gradient(90deg,rgba(221,167,31,.45),#dda71f); }
+.kml-bank-scale { display:flex; justify-content:space-between; padding-top:8px; color:#8daebf; font-size:11px; }
+.kml-lines-layout .kml-summary-card .kml-bank-track:hover { background:rgba(136,188,223,.19); }
+.kml-lines-layout .kml-summary-card .kml-chart-sector:hover,
+.kml-lines-layout .kml-summary-card .kml-chart-sector[aria-pressed="true"] { filter:brightness(1.2); outline:0; }
+@media(max-width:1190px) and (min-width:981px) {
+  .kml-active-chart { grid-template-columns:108px minmax(0,1fr); gap:8px; }
+  .kml-active-ring { width:108px; height:108px; }
+  .kml-active-center { inset:20px; }
+  .kml-active-center strong { font-size:21px; }
+  .kml-chart-values { flex-wrap:wrap; gap:4px; }
+}
+.kml-lines-layout .kml-reference-note { font-size:12px; color:#b2cadb; margin:8px 0 0; }
+.kml-reference-note:empty { display:none; }
+.kml-model-flow { position:relative; width:100%; aspect-ratio:280 / 210; background-position:center; background-size:100% 100%; background-repeat:no-repeat; }
+.kml-flow-source {
+  position:absolute; left:0; top:33%; width:25%; height:34%;
+  display:flex; flex-direction:column; align-items:center; justify-content:center;
+  border:1px solid rgba(43,202,192,.60); border-radius:3px; background:rgba(9,45,52,.68);
+}
+.kml-flow-source > span { font-size:13px; color:#66ded4; }
+.kml-flow-source strong { font-size:30px; line-height:1.1; font-weight:600; color:#eaf6ff; }
+.kml-flow-source small { font-size:11px; color:#a9c8dc; }
+.kml-lines-layout .kml-flow-node {
+  position:absolute; right:0; width:49%; height:41%; padding:10px;
+  display:flex; flex-direction:column; justify-content:center; gap:7px; text-align:left;
+  border:1px solid rgba(43,202,192,.55); border-radius:3px;
+  background:rgba(7,25,36,.40); box-shadow:inset 3px 0 rgba(43,202,192,.6);
+}
+.kml-flow-node.kml-flow-only { top:0; }
+.kml-lines-layout .kml-flow-node.kml-flow-both { bottom:0; border-color:rgba(64,197,72,.55); box-shadow:inset 3px 0 rgba(64,197,72,.65); }
+.kml-flow-node > span { font-size:13px; line-height:1.25; color:#d9edf7; }
+.kml-flow-numbers { display:flex; align-items:baseline; justify-content:space-between; gap:4px; }
+.kml-flow-numbers strong { color:#eaf6ff; font-size:32px; line-height:1; font-weight:600; }
+.kml-flow-numbers small { color:#a9c8dc; font-size:12px; }
+.kml-feature-pair { display:grid; grid-template-columns:1.25fr 1fr; }
+.kml-lines-layout .kml-feature-pair button {
+  display:flex; flex-direction:column; align-items:flex-start; gap:4px;
+  padding:0 12px 0 0; border:0; background:none; text-align:left;
+}
+.kml-lines-layout .kml-feature-pair .kml-feature-pending { padding:0 0 0 16px; border-left:1px solid var(--indicator-divider); }
+.kml-feature-pair strong { color:#eaf6ff; font-size:36px; font-weight:600; line-height:1.1; }
+.kml-feature-pending strong { color:#efb276; }
+.kml-feature-pair span { color:#b9d4e6; font-size:13px; }
+.kml-drawing-details { border-top:1px solid var(--indicator-divider); margin-top:15px; padding-top:12px; }
+.kml-drawing-details summary { color:#b9d4e6; font-size:13px; cursor:pointer; }
+.kml-drawing-details .kml-count-row { margin-top:12px; }
+.kml-lines-layout .kml-summary-card button[aria-pressed="true"] { outline:1px solid #8dd3ff; outline-offset:4px; border-radius:2px; }
+.kml-lines-layout .kml-summary-card button:not(.source-card-info):not(.kml-chart-sector):not(.kml-bank-track):hover { background-color:rgba(53,154,217,.10); }
+.kml-lines-layout .kml-summary-card button:focus-visible { outline:2px solid #8dd3ff; outline-offset:4px; }
+.kml-lines-layout .kml-summary-card button:disabled { cursor:default; }
+@media(max-width:1190px) and (min-width:981px) {
+  .kml-lines-layout .kml-summary-card { padding:14px 12px; }
+  .kml-direction small { max-width:80px; }
+  .kml-lines-layout .kml-flow-node { padding:6px; }
+  .kml-flow-numbers strong { font-size:28px; }
+  .kml-flow-numbers small { font-size:11px; }
+}
+/* Feições por linha: lista contínua e tipografia da comparação da aba Linhas. */
+.kml-feature-scroll { max-height:362px; overflow-y:auto; scrollbar-width:thin; scrollbar-color:#3d719655 transparent; }
+.kml-feature-scroll:focus-visible { outline:1px solid #8dd3ff; outline-offset:3px; }
+.kml-feature-table thead { position:sticky; top:0; z-index:1; background:rgba(10,30,42,.88); backdrop-filter:blur(10px); }
+.kml-feature-table { width:100%; table-layout:fixed; border-collapse:collapse; font-size:12px; font-variant-numeric:tabular-nums; }
+.kml-feature-col-linha_id { width:29%; }
+.kml-feature-col-I,.kml-feature-col-V { width:14%; }
+.kml-feature-col-none { width:25%; }
+.kml-feature-col-all { width:18%; }
+.kml-feature-table th { height:42px; padding:0; border-bottom:1px solid var(--indicator-divider); color:var(--rf-soft); font-size:12px; line-height:1.4; font-weight:400; }
+.kml-feature-table th:first-child { text-align:left; }
+.kml-feature-table td { padding:3px 0; border-bottom:1px solid rgba(96,170,205,.20); }
+.kml-lines-layout .kml-summary-card .kml-feature-cell {
+  display:block; width:100%; min-width:0; min-height:32px; border:1px solid transparent; border-radius:3px;
+  padding:5px 2px; background:none; text-align:center; font-size:12px; line-height:1.4; font-weight:500;
+  color:#eaf6ff; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+}
+.kml-lines-layout .kml-summary-card .kml-feature-cell-linha_id { text-align:left; font:400 11px/1.4 'IBM Plex Mono',ui-monospace,monospace; color:#8dd3ff; }
+.kml-lines-layout .kml-summary-card .kml-feature-cell-I { color:#23d8c7; }
+.kml-lines-layout .kml-summary-card .kml-feature-cell-V { color:#ff65b3; }
+.kml-lines-layout .kml-summary-card .kml-feature-cell-none { color:#ffb347; }
+.kml-lines-layout .kml-summary-card span.kml-feature-cell { display:block; cursor:default; background:none; }
+.kml-lines-layout .kml-summary-card .kml-feature-cell.is-zero { color:#78929e; font-weight:400; }
+.kml-lines-layout .kml-summary-card .kml-feature-table button:focus-visible { outline-offset:-2px; }
+.kml-feature-empty { height:92px; text-align:center; font-size:13px; color:#a9c8dc; }
+.kml-feature-footer { display:flex; justify-content:space-between; align-items:center; gap:8px; padding-top:12px; color:#a9c8dc; font-size:12px; }
+@media(max-width:1190px) and (min-width:981px) {
+  .kml-lines-layout .kml-summary-card .kml-feature-cell-linha_id { font-size:10px; }
+  .kml-lines-layout .kml-feature-table th { font-size:12px; }
+  .kml-feature-footer { font-size:11px; gap:4px; }
+}
+
+/* O mesmo diagrama das fontes, com três grupos na visão consolidada. */
+.kml-lines-layout .totals-source-flow .kml-flow-node {height:28.57%;padding:6px 10px;gap:4px;}
+.kml-lines-layout .totals-source-flow .kml-flow-both {top:35.715%;bottom:auto;}
+.kml-lines-layout .totals-source-flow .kml-flow-model {bottom:0;border-color:rgba(221,167,31,.65);box-shadow:inset 3px 0 rgba(221,167,31,.65);}
+.kml-lines-layout .totals-source-flow .kml-flow-numbers strong {font-size:27px;}

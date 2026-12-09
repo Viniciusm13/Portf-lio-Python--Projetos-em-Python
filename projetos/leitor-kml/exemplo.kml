@@ -1,0 +1,4 @@
+<kml xmlns="http://www.opengis.net/kml/2.2"><Document><Placemark>
+<ExtendedData><Data name="codigo"><value>007</value></Data></ExtendedData>
+<description><![CDATA[<table><tr><td>setor</td><td>Área fictícia</td></tr></table>]]></description>
+<Point><coordinates>0,0,0</coordinates></Point></Placemark></Document></kml>

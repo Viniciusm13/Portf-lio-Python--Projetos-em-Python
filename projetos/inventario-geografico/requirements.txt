@@ -1,0 +1,5 @@
+geopandas
+pandas
+pyogrio
+fiona
+openpyxl

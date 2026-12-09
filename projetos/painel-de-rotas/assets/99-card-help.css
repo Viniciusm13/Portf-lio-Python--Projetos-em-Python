@@ -1,0 +1,66 @@
+/* Source descriptions remain available to aria-describedby, but cannot add
+   scroll overflow or spacing to any side-panel card. */
+.restored-layout .source-card-tooltip {
+  display:none!important;
+}
+.maplibregl-ctrl-attrib-button { background-image:none!important; }
+.maplibregl-ctrl-attrib-button::after {
+  content:'?';position:absolute;inset:0;display:grid;place-items:center;
+  color:#8dd3ff;font:600 13px/1 Barlow,Arial,sans-serif;pointer-events:none;
+}
+.card-help-overlay {
+  position:fixed;z-index:70;box-sizing:border-box;padding:16px;
+  width:440px;max-width:calc(100vw - 24px);overflow-y:auto;
+  border:1px solid rgba(118,199,250,.72);border-radius:4px;
+  background:rgba(5,17,29,.96);color:#d6e9f5;box-shadow:0 5px 16px #0005;
+  backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+  font:400 13px/1.55 Barlow,'Helvetica Neue',Arial,sans-serif;
+  text-align:left;white-space:normal;pointer-events:none;
+  scrollbar-width:thin;scrollbar-color:#4e819d88 transparent;
+}
+.card-help-overlay[hidden] { display:none!important; }
+.card-help-overlay-title {
+  display:block;margin:0 0 13px;padding-bottom:10px;
+  border-bottom:1px solid rgba(118,199,250,.3);font-size:15px;font-weight:600;color:#d8edf9;
+}
+.card-help-overlay .card-help { display:grid;gap:13px; }
+.card-help-overlay .card-help p,
+.card-help-overlay .card-help dl,
+.card-help-overlay .card-help dd { margin:0; font-size:inherit; }
+.card-help-overlay .card-help-summary { color:#e1eef7; }
+.card-help-overlay .card-help-definitions { display:grid;gap:10px; }
+.card-help-overlay .card-help-definition { display:block; }
+.card-help-overlay .card-help dt { font-weight:600;color:#b9e4ff;margin-bottom:3px; }
+.card-help-overlay .card-help dd { color:#c1d9e9; }
+.card-help-overlay .card-help-example {
+  display:grid;gap:5px;padding:10px 12px;border-left:2px solid #64bef8;
+  background:rgba(100,190,248,.07);border-radius:0 3px 3px 0;
+}
+.card-help-overlay .card-help-example strong { color:#b9e4ff;font-size:12px;font-weight:600; }
+.card-help-overlay .card-help-action { padding-top:11px;border-top:1px solid rgba(118,199,250,.24);color:#a9cadf; }
+.card-help-overlay-scroll-hint { display:none;margin-top:12px;padding-top:9px;border-top:1px solid rgba(118,199,250,.24);color:#9bbdd2;font-size:11px; }
+.card-help-overlay[data-overflow='true'] .card-help-overlay-scroll-hint { display:block; }
+.restored-layout .pm-reading-guide { line-height:1.55; }
+.restored-layout .pm-reading-guide > div { gap:10px; padding-block:5px; }
+.restored-layout .pm-reading-guide .pm-guide-example { display:block;margin-top:8px;padding-top:12px;border-top:1px solid rgba(118,199,250,.24); }
+.restored-layout .pm-guide-example strong { display:block;color:#b9e4ff;margin-bottom:4px;font-size:12px; }
+.restored-layout #filter-panel .filter-field,
+.restored-layout #filter-panel .scene-search { position:relative; }
+.restored-layout #filter-panel .filter-field > label,
+.restored-layout #filter-panel .scene-search > label { padding-right:30px; }
+.column-field-help { position:absolute;right:0;top:0;width:21px;height:21px;margin:0;padding:0; }
+.filter-help-info {
+  display:grid;place-items:center;width:21px;height:21px;padding:0;
+  border:1px solid rgba(118,199,250,.78);border-radius:50%;
+  background:rgba(5,17,29,.12);color:#b9e4ff;font:600 13px/1 Barlow,Arial,sans-serif;cursor:help;
+}
+.filter-help-info:hover,.filter-help-info:focus-visible { color:#fff;border-color:#b7e5ff; }
+.filter-help-info:focus-visible { outline:2px solid #73cfff;outline-offset:3px; }
+.column-field-help > .column-field-description { display:none!important; }
+.card-help-overlay-content { display:grid;gap:10px; }
+.card-help-overlay-content p { margin:0; }
+.column-field-example { display:grid;gap:5px;padding:9px 11px;border-left:2px solid #64bef8;background:rgba(100,190,248,.06); }
+.column-field-example strong { color:#b9e4ff;font-size:12px;font-weight:600; }
+@media(max-width:550px) {
+  .card-help-overlay { padding:13px;font-size:12px; }
+}

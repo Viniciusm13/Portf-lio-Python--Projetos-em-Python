@@ -1,0 +1,17 @@
+.dock-map-legend-group { display:flex;flex-direction:column;align-items:flex-start;gap:2px;flex-shrink:0; }
+.map-scene .integrated-dock .dock-map-legend-group .dock-map-legend { gap:3px; }
+.map-scene .integrated-dock .dock-map-legend-group .dock-map-legend span { font-size:12px;line-height:1.15; }
+.dock-boundary-legend { display:flex;align-items:center;gap:6px;color:#c4deec;font:400 11px/1.15 Barlow,Arial,sans-serif; }
+.dock-boundary-legend > span { max-width:90px; }
+.dock-boundary-legend > i { display:block;width:22px;height:2px;border:0;background:#e4eea1;flex-shrink:0; }
+.dock-boundary-legend.is-hidden { opacity:.38; }
+@media(max-width:1100px) {
+  .dock-map-legend-group { flex-direction:row;align-items:center;flex-wrap:wrap;gap:7px 12px; }
+  .dock-boundary-legend { gap:6px; }
+  .dock-boundary-legend > span { max-width:none; }
+}
+@media(min-width:1101px) and (max-width:1300px) {
+  .map-scene .integrated-dock .dock-context { gap:5px;padding-right:10px; }
+  .map-scene .integrated-dock .dock-map-count { font-size:13px; }
+  .integrated-dock .dock-map-count::before { width:20px;height:20px;flex-basis:20px; }
+}

@@ -1,0 +1,20 @@
+/* Consolidated routes use the same blue glass panels and fullscreen map. */
+.totals-source-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.totals-source{display:grid;gap:6px;border:0;border-left:2px solid #47c8e5;padding:2px 0 2px 13px;background:transparent;text-align:left;color:#b8d0df;font-size:14px}
+.totals-source strong{font-size:34px;line-height:1.2;font-weight:500;color:#eaf6ff}.totals-source.model{border-color:#edb67e}
+.totals-subtitle{font-size:14px;font-weight:500;margin:18px 0 7px;color:#c9e8fa}
+.totals-page .source-totals:empty{display:none}
+.totals-page .sense-overview .source-keys button{font-size:13px}
+.totals-missing-line{display:flex;align-items:center;gap:10px;justify-content:space-between;border:0;background:transparent;padding:12px 0 4px;width:100%;font-size:13px;text-align:left;color:#b8d0df}
+.totals-missing-line strong{font-size:23px;font-weight:500;color:#edb67e}.totals-absence-text{display:block;margin-top:4px}
+.totals-page .line-filter-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.totals-page .table-heading,.totals-page .export-actions{flex-wrap:wrap}
+.totals-page .inspection dl{display:block}.totals-page .inspection dl>div{margin:16px 0;gap:5px}.totals-page .inspection dt{font-size:12px;color:#a9c4d6}.totals-page .inspection dd{font-size:14px;color:#e0eef7}
+.totals-page .raw-properties pre{white-space:pre-wrap;overflow-wrap:anywhere;max-height:250px;overflow:auto}
+.totals-page .dash-spreadsheet-inner td[data-dash-column="feicao"],.totals-page .dash-spreadsheet-inner td[data-dash-column="linha_id"]{min-width:110px!important;white-space:nowrap!important}
+.totals-page .scene-settings-panel{max-height:min(580px,calc(100dvh - 220px));overflow-y:auto}
+.totals-extra-filters,.totals-data-tools{padding-bottom:16px;margin-bottom:16px;border-bottom:1px solid #76b6df26}
+.totals-extra-filters .filter-field{margin-top:14px}.totals-extra-filters label{display:block;font-size:13px;margin-bottom:8px}
+.totals-data-tools .muted{line-height:1.6;margin:12px 0;font-size:12px}.totals-data-tools .text-button{margin:12px 0}
+.totals-data-tools #data-report{font-size:12px;color:#9fb9cc;line-height:1.6}.totals-data-tools #data-report p{margin-top:10px}
+@media(max-width:980px){.totals-page .line-filter-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.totals-page .table-scroll{max-height:calc(100dvh - 440px)}.totals-page .table-large .table-scroll{max-height:calc(100dvh - 430px)}}

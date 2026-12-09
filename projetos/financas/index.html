@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="pt-BR"><meta charset="utf-8"><title>Carteira demonstrativa</title>
+<main><h1>Carteira demonstrativa</h1>
+<form id="gasto"><label>Descrição <input id="descricao" maxlength="200" required></label>
+<label>Valor <input id="valor" inputmode="decimal" placeholder="0,00" required></label>
+<label>Data <input id="dia" type="date" required></label>
+<button>Confirmar gasto</button></form><p id="resultado" role="status"></p></main>
+<script type="module">
+import {montarPedido} from "./operacao.js";
+const form=document.querySelector("form");
+let tentativa=null;
+form.addEventListener("input",()=>{tentativa=null;});
+form.addEventListener("submit",async e=>{
+    e.preventDefault();
+    const botao=form.querySelector("button");
+    botao.disabled=true;
+    const status=document.querySelector("#resultado");
+    try {
+        const hoje=new Date().toLocaleDateString("sv-SE");
+        tentativa ??= montarPedido({descricao:form.querySelector("#descricao").value,
+            valor:form.querySelector("#valor").value,data_efetiva:form.querySelector("#dia").value},
+            {id:"dinheiro",tipo:"dinheiro"},crypto.randomUUID(),hoje);
+        const resposta=await fetch("/gastos",{method:"POST",headers:{"Content-Type":"application/json"},
+            body:JSON.stringify(tentativa)});
+        const dados=await resposta.json();
+        if(!resposta.ok) throw new Error(dados.detail || "Falha na confirmação.");
+        status.textContent="Lançamento confirmado.";
+        tentativa=null;
+        form.reset();
+    } catch(e) {status.textContent=e.message;}
+    finally {botao.disabled=false;}
+});
+</script></html>
